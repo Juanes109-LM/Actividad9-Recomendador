@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendador Amazon Style</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>CineMax & Amazon: Tus Recomendaciones</h1>
+    </header>
+
+    <main>
+        <section class="contenedor">
+            <h2>¿Qué compraste hoy?</h2>
+            <select id="productoSelect" onchange="mostrarRecomendacion()">
+                <option value="">Selecciona un producto...</option>
+                <option value="celular">Celular</option>
+                <option value="portatil">Portátil</option>
+                <option value="tv">Televisor</option>
+                <option value="consola">Consola</option>
+            </select>
+
+            <div id="resultado" class="resultado-box" style="display: none;">
+                <p id="mensaje"></p>
+                <div class="imagenes-flex">
+                    <div class="item">
+                        <p>Tu compra:</p>
+                        <img id="imgCompra" src="" alt="Producto comprado">
+                    </div>
+                    <div class="item">
+                        <p>Recomendado:</p>
+                        <img id="imgRecomendado" src="" alt="Recomendación">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function mostrarRecomendacion() {
+            const select = document.getElementById('productoSelect');
+            const resultado = document.getElementById('resultado');
+            const mensaje = document.getElementById('mensaje');
+            const imgC = document.getElementById('imgCompra');
+            const imgR = document.getElementById('imgRecomendado');
+
+            const datos = {
+                celular: { rec: "Audífonos", imgC: "imagenes/celular.jpeg", imgR: "imagenes/audifonos.jpg" },
+                portatil: { rec: "Mouse", imgC: "imagenes/portatil.webp", imgR: "imagenes/mouse.webp" },
+                tv: { rec: "Barra de sonido", imgC: "imagenes/tv.webp", imgR: "imagenes/barra.webp" },
+                consola: { rec: "Control adicional", imgC: "imagenes/consola.webp", imgR: "imagenes/control.webp" }
+            };
+
+            if (select.value) {
+                const item = datos[select.value];
+                mensaje.innerText = "¡Excelente elección! Basado en tu compra, te recomendamos estos " + item.rec;
+                imgC.src = item.imgC;
+                imgR.src = item.imgR;
+                resultado.style.display = "block";
+            } else {
+                resultado.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
